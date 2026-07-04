@@ -4,7 +4,7 @@ import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GAMES } from "../../../data";
-import { getStoredUser } from "../../../session";
+import { useSession } from "../../../SessionProvider";
 import { saveScore } from "../../../scores";
 
 export default function GamePlayerPage({
@@ -14,6 +14,7 @@ export default function GamePlayerPage({
 }) {
   const { id } = use(params);
   const game = GAMES.find((g) => g.id === id);
+  const { user } = useSession();
 
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
@@ -24,9 +25,8 @@ export default function GamePlayerPage({
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    const user = getStoredUser();
     if (user) setName(user.name);
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     if (over || paused) return;

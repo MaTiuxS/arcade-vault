@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { setStoredUser } from "../session";
+import { useSession } from "../SessionProvider";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login } = useSession();
   const [tab, setTab] = useState<"in" | "up">("in");
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
@@ -13,12 +14,12 @@ export default function LoginPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStoredUser({ name: (user || "PLAYER1").toUpperCase().slice(0, 10) });
+    login({ name: (user || "PLAYER1").toUpperCase().slice(0, 10) });
     router.push("/");
   };
 
   const enterAsGuest = () => {
-    setStoredUser({ name: "INVITADO" });
+    login({ name: "INVITADO" });
     router.push("/");
   };
 

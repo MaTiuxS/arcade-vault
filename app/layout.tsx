@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Press_Start_2P, Courier_Prime, JetBrains_Mono } from "next/font/google";
 import Nav from "./Nav";
+import { SessionProvider } from "./SessionProvider";
 import "./globals.css";
 
 const pressStart2P = Press_Start_2P({
@@ -37,23 +38,25 @@ export default function RootLayout({
       className={`${pressStart2P.variable} ${courierPrime.variable} ${jetBrainsMono.variable}`}
     >
       <body>
-        <div className="av-bg"></div>
-        <div className="av-noise"></div>
-        <Nav />
-        <main className="av-main">{children}</main>
-        <footer
-          style={{
-            borderTop: "1px solid var(--line)",
-            padding: "20px 32px",
-            textAlign: "center",
-            color: "var(--ink-faint)",
-            fontFamily: "var(--mono)",
-            fontSize: 11,
-            letterSpacing: "0.16em",
-          }}
-        >
-          © 2026 ARCADE VAULT · HECHO CON PIXELES Y NEÓN · v2.6.0
-        </footer>
+        <SessionProvider>
+          <div className="av-bg"></div>
+          <div className="av-noise"></div>
+          <Nav />
+          <main className="av-main">{children}</main>
+          <footer
+            style={{
+              borderTop: "1px solid var(--line)",
+              padding: "20px 32px",
+              textAlign: "center",
+              color: "var(--ink-faint)",
+              fontFamily: "var(--mono)",
+              fontSize: 11,
+              letterSpacing: "0.16em",
+            }}
+          >
+            © 2026 ARCADE VAULT · HECHO CON PIXELES Y NEÓN · v2.6.0
+          </footer>
+        </SessionProvider>
       </body>
     </html>
   );

@@ -1,18 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { clearStoredUser, getStoredUser, type SessionUser } from "./session";
+import { useSession } from "./SessionProvider";
 
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [user, setUser] = useState<SessionUser | null>(null);
-
-  useEffect(() => {
-    setUser(getStoredUser());
-  }, [pathname]);
+  const { user, logout } = useSession();
 
   const isBiblioteca = pathname === "/" || pathname.startsWith("/juegos");
   const isSalon = pathname === "/salon-fama";
@@ -21,8 +17,7 @@ export default function Nav() {
   const close = () => setOpen(false);
 
   const handleSignOut = () => {
-    clearStoredUser();
-    setUser(null);
+    logout();
   };
 
   return (

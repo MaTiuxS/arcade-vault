@@ -1,18 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { GAMES, seededScores } from "../data";
-import { getStoredUser, type SessionUser } from "../session";
+import { useSession } from "../SessionProvider";
 import { getStoredScores } from "../scores";
 
 export default function HallOfFamePage() {
   const [tab, setTab] = useState(GAMES[0].id);
-  const [user, setUser] = useState<SessionUser | null>(null);
-
-  useEffect(() => {
-    setUser(getStoredUser());
-  }, []);
+  const { user } = useSession();
 
   const rows = useMemo(() => seededScores(tab.length * 23 + 7, 12), [tab]);
   const game = GAMES.find((g) => g.id === tab)!;
