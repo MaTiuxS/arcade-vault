@@ -14,16 +14,11 @@ Arcade Vault — a platform for playing online and competing for points (per REA
 - Docs embed AI-agent hints inline (HTML comments) calling out non-obvious breaking behavior — e.g. `node_modules/next/dist/docs/index.md` warns that fixing slow client-side navigations requires exporting `unstable_instant` from the route, not just `Suspense`. Watch for and follow these hints rather than relying on prior Next.js knowledge.
 - Doc tree layout: `01-app/` (App Router), `02-pages/` (Pages Router), `03-architecture/`, `04-community/`.
 
-## Commands
-
-```bash
-npm run dev      # start dev server (Next dev)
-npm run build    # production build
-npm run start    # run production build
-npm run lint     # eslint (flat config, eslint.config.mjs)
-```
 
 No test runner is configured yet.
+
+## Skills
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
 
 ## Architecture notes
 
