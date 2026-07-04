@@ -1,6 +1,6 @@
 # SPEC 01 — UI visual MVP de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implemantado
 > **Depende de:** Ninguno
 > **Fecha:** 2026-07-04
 > **Objetivo:** Portar las 5 pantallas visuales de las plantillas HTML/JSX (biblioteca, detalle, reproductor, login, salón de la fama) a Next.js App Router con TypeScript y Tailwind v4, sin implementar lógica de juego real.
